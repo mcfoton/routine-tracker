@@ -21,7 +21,7 @@
   ];
 
   var TEXT = {
-    ru: { title: 'СЕГОДНЯ Я САМ', am: 'Утро', pm: 'Вечер', days: 'Успешных дней', of: 'из', btn: 'RU' },
+    ru: { title: 'Сегодня я САМ', am: 'Утро', pm: 'Вечер', days: 'Успешных дней', of: 'из', btn: 'RU' },
     en: { title: 'Today', am: 'Morning', pm: 'Evening', days: 'Successful days', of: 'of', btn: 'EN' },
     he: { title: 'היום', am: 'בוקר', pm: 'ערב', days: 'ימים מוצלחים', of: 'מתוך', btn: 'עב' }
   };
