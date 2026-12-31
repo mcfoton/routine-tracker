@@ -26,7 +26,6 @@ body {
   box-sizing: border-box;
   overflow: hidden;
 }
-.side-title { font-size: 22px; font-weight: 500; }
 .side-count { font-size: 26px; font-weight: 700; margin-top: 4px; text-align: center; white-space: nowrap; }
 .dots { width: 294px; margin-top: 14px; text-align: center; font-size: 0; }
 .dot {

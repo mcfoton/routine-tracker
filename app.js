@@ -18,9 +18,9 @@
   ];
 
   var TEXT = {
-    ru: { title: 'Сегодня', am: 'Утро', pm: 'Вечер', lion: 'Мой лев', days: 'Хороших дней', of: 'из', btn: 'RU' },
-    en: { title: 'Today', am: 'Morning', pm: 'Evening', lion: 'My lion', days: 'Good days', of: 'of', btn: 'EN' },
-    he: { title: 'היום', am: 'בוקר', pm: 'ערב', lion: 'האריה שלי', days: 'ימים טובים', of: 'מתוך', btn: 'עב' }
+    ru: { title: 'Сегодня', am: 'Утро', pm: 'Вечер', days: 'Успешных дней', of: 'из', btn: 'RU' },
+    en: { title: 'Today', am: 'Morning', pm: 'Evening', days: 'Successful days', of: 'of', btn: 'EN' },
+    he: { title: 'היום', am: 'בוקר', pm: 'ערב', days: 'ימים מוצלחים', of: 'מתוך', btn: 'עב' }
   };
   var LANGS = ['ru', 'en', 'he'];
 
@@ -107,13 +107,15 @@
   function isGood(day) { return doneCount(day) >= TASKS.length - MISSES_ALLOWED; }
   // Preview: open index.html?good=7 to see the lion after 7 good days. Nothing is saved.
   var PREVIEW = /[?&]good=(\d+)/.exec(location.search);
-  function goodDays() {
+  // Good days before the given day (that day itself is not counted).
+  function goodDaysBefore(skipKey) {
     var n = PREVIEW ? parseInt(PREVIEW[1], 10) : 0, k;
     for (k in state.days) {
-      if (state.days.hasOwnProperty(k) && isGood(state.days[k])) { n++; }
+      if (k !== skipKey && state.days.hasOwnProperty(k) && isGood(state.days[k])) { n++; }
     }
     return n;
   }
+  function goodDays() { return goodDaysBefore(''); }
   function stageFor(good) {
     var s = 0, i;
     for (i = 0; i < STAGE_AT.length; i++) { if (good >= STAGE_AT[i]) { s = i; } }
@@ -225,6 +227,7 @@
     var t = TEXT[state.lang];
     var day = state.days[currentDay] || {};
     var good = goodDays();
+    var todayDot = goodDaysBefore(currentDay);
     var i, lastGroup = '', task, node, row, pic, mark;
     var langs = document.getElementById('langs');
     var dots = document.getElementById('dots');
@@ -233,7 +236,6 @@
     document.documentElement.lang = state.lang;
     document.documentElement.dir = state.lang === 'he' ? 'rtl' : 'ltr';
     document.getElementById('title').textContent = t.title;
-    document.getElementById('sideTitle').textContent = t.lion;
     document.getElementById('sideCount').textContent =
       t.days + ': ' + Math.min(good, GOAL_DAYS) + ' ' + t.of + ' ' + GOAL_DAYS;
 
@@ -246,7 +248,8 @@
 
     clear(dots);
     for (i = 0; i < GOAL_DAYS; i++) {
-      dots.appendChild(el('span', 'dot' + (i < good ? ' on' : (i === good ? ' next' : ''))));
+      // The ring marks today's dot and stays on it when today turns green.
+      dots.appendChild(el('span', 'dot' + (i < good ? ' on' : '') + (i === todayDot ? ' next' : '')));
     }
 
     clear(list);
