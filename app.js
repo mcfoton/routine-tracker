@@ -10,18 +10,18 @@
   var LION_HEIGHT = [170, 220, 270, 320, 370]; // px on screen for age 1..5
 
   var TASKS = [
-    { id: 'brush_am', group: 'am', icon: 'brush', ru: 'Почистить зубы', en: 'Brush teeth', he: 'לצחצח שיניים' },
-    { id: 'dress', group: 'am', icon: 'shirt', ru: 'Одеться', en: 'Get dressed', he: 'להתלבש' },
-    { id: 'ready', group: 'am', icon: 'clock', ru: 'Собраться к 8:00', en: 'Be ready by 8:00', he: 'להיות מוכן עד 8:00' },
-    { id: 'leave', group: 'am', icon: 'door', ru: 'Выйти до 8:15', en: 'Leave before 8:15', he: 'לצאת לפני 8:15' },
-    { id: 'tidy', group: 'pm', icon: 'toys', ru: 'Убрать игрушки', en: 'Tidy up toys', he: 'לסדר צעצועים' },
-    { id: 'brush_pm', group: 'pm', icon: 'brush', ru: 'Почистить зубы', en: 'Brush teeth', he: 'לצחצח שיניים' },
-    { id: 'shower', group: 'pm', icon: 'shower', ru: 'Принять душ', en: 'Take a shower', he: 'להתקלח' },
-    { id: 'bed', group: 'pm', icon: 'bed', ru: 'Лечь в кровать до 19:30', en: 'In bed before 19:30', he: 'במיטה לפני 19:30' }
+    { id: 'brush_am', group: 'am', icon: 'brush', ru: 'Почистил зубы', en: 'Brush teeth', he: 'לצחצח שיניים' },
+    { id: 'dress', group: 'am', icon: 'shirt', ru: 'Оделся', en: 'Get dressed', he: 'להתלבש' },
+    { id: 'ready', group: 'am', icon: 'clock', ru: 'Собрался к 8:00', en: 'Be ready by 8:00', he: 'להיות מוכן עד 8:00' },
+    { id: 'leave', group: 'am', icon: 'door', ru: 'Вышел до 8:15', en: 'Leave before 8:15', he: 'לצאת לפני 8:15' },
+    { id: 'tidy', group: 'pm', icon: 'toys', ru: 'Убрал игрушки', en: 'Tidy up toys', he: 'לסדר צעצועים' },
+    { id: 'brush_pm', group: 'pm', icon: 'brush', ru: 'Почистил зубы', en: 'Brush teeth', he: 'לצחצח שיניים' },
+    { id: 'shower', group: 'pm', icon: 'shower', ru: 'Принял душ', en: 'Take a shower', he: 'להתקלח' },
+    { id: 'bed', group: 'pm', icon: 'bed', ru: 'Лёг в кровать до 19:30', en: 'In bed before 19:30', he: 'במיטה לפני 19:30' }
   ];
 
   var TEXT = {
-    ru: { title: 'Сегодня', am: 'Утро', pm: 'Вечер', days: 'Успешных дней', of: 'из', btn: 'RU' },
+    ru: { title: 'СЕГОДНЯ Я САМ', am: 'Утро', pm: 'Вечер', days: 'Успешных дней', of: 'из', btn: 'RU' },
     en: { title: 'Today', am: 'Morning', pm: 'Evening', days: 'Successful days', of: 'of', btn: 'EN' },
     he: { title: 'היום', am: 'בוקר', pm: 'ערב', days: 'ימים מוצלחים', of: 'מתוך', btn: 'עב' }
   };
