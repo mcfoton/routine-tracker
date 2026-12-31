@@ -1,0 +1,175 @@
+/* Target: Safari on iOS 12. No flex gap, no logical properties, no modern selectors. */
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color: #1F2A44;
+  background: #FFFFFF;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  overflow: hidden;
+}
+#app { display: flex; height: 100%; }
+
+/* Lion side */
+.side {
+  width: 39%;
+  max-width: 420px;
+  background: #CAE6F5;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 16px 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.side-title { font-size: 22px; font-weight: 500; }
+.side-count { font-size: 26px; font-weight: 700; margin-top: 4px; text-align: center; white-space: nowrap; }
+.dots { width: 294px; margin-top: 14px; text-align: center; font-size: 0; }
+.dot {
+  display: inline-block;
+  width: 34px; height: 34px;
+  margin: 4px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+.dot.on { background: #2E8B4E; }
+.dot.next { border: 4px solid #F2B233; }
+.lion-box {
+  flex: 1;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 30px;
+  box-sizing: border-box;
+}
+#lion {
+  display: block;
+  width: auto;
+  -webkit-transform-origin: 50% 100%;
+  transform-origin: 50% 100%;
+  -webkit-animation: breathe 3.2s ease-in-out infinite;
+  animation: breathe 3.2s ease-in-out infinite;
+}
+#lion.happy {
+  -webkit-animation: jump 1.3s ease-out 1;
+  animation: jump 1.3s ease-out 1;
+}
+#lion.grow {
+  -webkit-animation: grow 0.9s ease-out 1;
+  animation: grow 0.9s ease-out 1;
+}
+.ground {
+  position: absolute; left: -20%; right: -20%; bottom: -70px;
+  height: 140px;
+  border-radius: 50%;
+  background: #8CC97A;
+}
+@-webkit-keyframes breathe { 0%, 100% { -webkit-transform: scale(1, 1); } 50% { -webkit-transform: scale(1.02, 0.975); } }
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 0.975); } }
+@-webkit-keyframes jump {
+  0% { -webkit-transform: translateY(0) scale(1.06, 0.9); }
+  25% { -webkit-transform: translateY(-70px) scale(0.97, 1.05); }
+  50% { -webkit-transform: translateY(0) scale(1.05, 0.93); }
+  70% { -webkit-transform: translateY(-28px) scale(1, 1); }
+  100% { -webkit-transform: translateY(0) scale(1, 1); }
+}
+@keyframes jump {
+  0% { transform: translateY(0) scale(1.06, 0.9); }
+  25% { transform: translateY(-70px) scale(0.97, 1.05); }
+  50% { transform: translateY(0) scale(1.05, 0.93); }
+  70% { transform: translateY(-28px) scale(1, 1); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@-webkit-keyframes grow { 0% { -webkit-transform: scale(0.55); opacity: 0.2; } 60% { -webkit-transform: scale(1.12); opacity: 1; } 100% { -webkit-transform: scale(1); } }
+@keyframes grow { 0% { transform: scale(0.55); opacity: 0.2; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+
+/* Task side */
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 28px 18px;
+  box-sizing: border-box;
+}
+.head { display: flex; align-items: center; justify-content: space-between; height: 56px; flex: none; }
+.head h1 { margin: 0; font-size: 40px; font-weight: 700; }
+.langs { white-space: nowrap; }
+.lang {
+  min-width: 56px; height: 48px;
+  margin: 0 4px;
+  border-radius: 24px;
+  border: 2px solid #C9D3E0;
+  background: #FFFFFF;
+  color: #1F2A44;
+  font-size: 18px; font-weight: 500;
+  font-family: inherit;
+}
+.lang.on { background: #1F2A44; border-color: #1F2A44; color: #FFFFFF; }
+.list { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.group { display: flex; align-items: center; flex: none; height: 30px; margin-top: 12px; font-size: 22px; font-weight: 700; }
+.group svg { margin: 0 5px; }
+.row {
+  flex: 1 1 0;
+  min-height: 76px;
+  max-height: 100px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border: 3px solid #D8E0EA;
+  border-radius: 22px;
+  background: #FFFFFF;
+  color: #1F2A44;
+  font-family: inherit;
+  text-align: left;
+}
+html[dir="rtl"] .row { text-align: right; }
+.row.done { background: #DDF3D6; border-color: #DDF3D6; }
+.row:active { opacity: 0.8; }
+.pic {
+  flex: none;
+  width: 64px; height: 64px;
+  margin: 0 8px;
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+}
+.label { flex: 1; margin: 0 10px; font-size: 27px; font-weight: 500; }
+.mark {
+  flex: none;
+  width: 56px; height: 56px;
+  margin: 0 8px;
+  border-radius: 50%;
+  border: 4px solid #B7C2D0;
+  box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+}
+.mark svg { display: none; }
+.row.done .mark { background: #2E8B4E; border-color: #2E8B4E; }
+.row.done .mark svg { display: block; }
+
+/* Video lion: a square scene at the bottom of the lion side */
+.scene { display: none; position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; }
+.scene:before { content: ""; display: block; padding-top: 100%; }
+.scene img, .scene video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.scene video { display: none; }
+.scene-fade { position: absolute; left: 0; right: 0; top: 0; height: 40px; background: -webkit-linear-gradient(top, #CAE6F5, rgba(202, 230, 245, 0)); background: linear-gradient(to bottom, #CAE6F5, rgba(202, 230, 245, 0)); }
+.scene.grow { -webkit-animation: scenepop 0.9s ease-out 1; animation: scenepop 0.9s ease-out 1; }
+@-webkit-keyframes scenepop { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes scenepop { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+@media (orientation: portrait) {
+  #app { flex-direction: column; }
+  .side { width: 100%; max-width: none; height: 40%; flex: none; }
+  .dots { width: auto; }
+}

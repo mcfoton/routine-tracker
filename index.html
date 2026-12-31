@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Лев">
+<link rel="apple-touch-icon" href="art/icon.png">
+<title>Лев</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div class="side">
+    <div class="side-title" id="sideTitle"></div>
+    <div class="side-count" id="sideCount"></div>
+    <div class="dots" id="dots"></div>
+    <div class="lion-box"><img id="lion" alt=""></div>
+    <div class="ground" id="ground"></div>
+    <div class="scene" id="scene">
+      <img id="poster" alt="">
+      <video id="idle" playsinline webkit-playsinline muted loop preload="auto"></video>
+      <video id="clip" playsinline webkit-playsinline muted preload="auto"></video>
+      <div class="scene-fade"></div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="head">
+      <h1 id="title"></h1>
+      <div class="langs" id="langs"></div>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
